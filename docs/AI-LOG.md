@@ -127,3 +127,10 @@ One entry per task. Keep it honest: which tool did what, and what needed a human
 - Bugs found during review: The contrast test initially identified ten failing selector/background combinations across the seven palette pairs above. Further review found low-contrast duel key hints and a selected-mode hover background conflict. Operator screenshot review then caught the white-text regressions; tests now assert the specified white foregrounds and cover both countdown slash colors and its dark overlay.
 - What I fixed or changed by hand: Operator review asked to keep white text and darken backgrounds instead, so dedicated deeper red and countdown shades were added without changing `--stop`, `--sky`, or `--live`. No browser was opened; the operator will play rounds and capture headless Chrome screenshots.
 - Time spent: About 20 minutes.
+
+### 2026-12-14: public-release README
+- Tool: Junie CLI with the Junie Lite model; screenshots by the operator in headless Chrome.
+- Prompt: Prepare the README for public release with the supplied screenshots, an evidence-based JetBrains tools section, current bug-file and test counts, and the lint command; do not add CI or Pages workflows.
+- What the tool did: Added all five screenshots with captions and alt text, updated the README's bug-bank count from 63 to 84, documented the 141 tests and `npm run lint`, and summarized the recorded JetBrains workflow.
+- What I fixed or changed by hand: The operator captured the five 1920×1080 screenshots and supplied them; no image edits were needed.
+- Time spent: Not recorded.
