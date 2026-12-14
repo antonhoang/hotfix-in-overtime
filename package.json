@@ -1,0 +1,12 @@
+{
+  "name": "hotfix-in-overtime",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A 60-second esports booth game: find the bugs, ship the patch, get the final back on air.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "npx serve ."
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotfix in Overtime</title>
+<meta name="claude:search" content="Hotfix in Overtime is a 60-second arcade game for an esports event booth. The grand final is in a technical pause because the game client crashed, and the player clicks the buggy lines in short JavaScript, TypeScript, Kotlin, C# and Python snippets before the crowd loses patience. It looks like a live esports broadcast next to a dark IDE window, with a crowd meter, a caster line and a local high-score table. Similar to spot-the-difference and code review puzzle games.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="crestSky" viewBox="0 0 100 112">
+      <path d="M50 3 L95 17 L90 68 Q82 92 50 109 Q18 92 10 68 L5 17Z" fill="#0b1a33" stroke="#2ea8ff" stroke-width="6" stroke-linejoin="miter"/>
+      <path d="M22 60 L50 36 L78 60 L78 74 L50 50 L22 74Z" fill="#2ea8ff"/>
+      <path d="M30 84 L50 66 L70 84 L70 94 L50 77 L30 94Z" fill="#f4f7fb"/>
+      <path d="M50 14 L54 24 L64 24 L56 30 L59 40 L50 34 L41 40 L44 30 L36 24 L46 24Z" fill="#f4f7fb"/>
+    </symbol>
+    <symbol id="crestVolt" viewBox="0 0 100 112">
+      <path d="M50 3 L95 17 L90 68 Q82 92 50 109 Q18 92 10 68 L5 17Z" fill="#1d1a05" stroke="#ffd21f" stroke-width="6" stroke-linejoin="miter"/>
+      <path d="M58 16 L28 62 L48 62 L40 98 L74 46 L53 46Z" fill="#ffd21f"/>
+    </symbol>
+    <symbol id="crestHf" viewBox="0 0 120 100">
+      <path d="M18 4 H112 L102 96 H8Z" fill="#f4f7fb"/>
+      <path d="M38 24 L22 50 L38 76" fill="none" stroke="#07111f" stroke-width="10"/>
+      <path d="M86 24 L100 50 L84 76" fill="none" stroke="#07111f" stroke-width="10"/>
+      <path d="M68 18 L46 54 H60 L52 84 L76 44 H62Z" fill="#ff3b45"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="app">
+  <header class="bar">
+    <div class="mark"><svg class="logo" viewBox="0 0 120 100" aria-hidden="true"><use href="#crestHf"/></svg><div><b>Hotfix</b><span>in overtime</span></div></div>
+    <div class="bug" aria-label="Match score">
+      <div class="team sky"><svg class="crest" viewBox="0 0 100 112" aria-hidden="true"><use href="#crestSky"/></svg><span class="tag">Sky</span><b id="skyScore">12</b></div>
+      <div class="mid"><small>Grand final · Map 5</small><span id="matchState" class="state paused">Technical pause</span></div>
+      <div class="team volt"><b id="voltScore">12</b><span class="tag">Volt</span><svg class="crest" viewBox="0 0 100 112" aria-hidden="true"><use href="#crestVolt"/></svg></div>
+    </div>
+    <div class="clock" id="clockBox"><small>Hotfix window</small><b id="time">0:60</b></div>
+  </header>
+
+  <main class="main">
+    <section class="side">
+      <div class="feed">
+        <svg viewBox="0 0 480 270" id="arena" role="img" aria-label="Arena with two team booths and the crowd">
+          <defs>
+            <linearGradient id="bgG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0c1a30"/><stop offset="1" stop-color="#050a15"/></linearGradient>
+            <radialGradient id="spot" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#12223b"/><stop offset="1" stop-color="#070e1b"/></linearGradient>
+          </defs>
+          <rect width="480" height="270" fill="url(#bgG)"/>
+          <rect width="480" height="270" fill="url(#spot)"/>
+          <g id="truss" stroke="#22375a" stroke-width="1" fill="none"></g>
+          <rect x="130" y="36" width="220" height="74" fill="#03070f" stroke="#22375a"/>
+          <rect x="130" y="104" width="220" height="6" id="ledBar" fill="#ff3b45"/>
+          <text x="240" y="70" text-anchor="middle" class="led" id="ledText">TECHNICAL PAUSE</text>
+          <text x="240" y="90" text-anchor="middle" class="led2" id="ledSub">PLEASE STAND BY</text>
+          <path d="M0 150 L480 150 L480 270 L0 270Z" fill="url(#floor)"/>
+          <g id="booths"></g>
+          <g id="crowd"></g>
+          <g class="osd"><circle cx="18" cy="250" r="3.5" id="recDot" fill="#ff3b45"/><text x="27" y="253.5">CAM 3 · MAIN STAGE</text></g>
+        </svg>
+      </div>
+
+      <div class="caster"><span class="who">Caster</span><p id="ticker" aria-live="polite">The grand final is tied 12 to 12.</p></div>
+
+      <div class="meter">
+        <div class="mhead"><small>Crowd</small><small id="hypeTxt">60%</small></div>
+        <div class="segs" id="hype"></div>
+      </div>
+
+      <div class="race" id="race" hidden>
+        <div class="rrow you"><small>You</small><div class="rbar"><i id="youBar"></i></div><b id="youPts">0</b></div>
+        <div class="rrow pro"><small id="proName">Pro</small><div class="rbar"><i id="proBar"></i></div><b id="proPts">0</b></div>
+      </div>
+
+      <div class="stats">
+        <div><small>Score</small><b id="score">0</b></div>
+        <div><small>Combo</small><b id="combo">x1</b></div>
+        <div><small>Patches</small><b id="shippedN">0</b></div>
+      </div>
+    </section>
+
+    <div class="editors" id="editors"></div>
+  </main>
+</div>
+
+<template id="paneTpl">
+  <section class="ide" aria-label="Code editor">
+    <div class="tb">
+      <span class="who"></span>
+      <span class="proj"><i class="pi">AC</i>arena-client</span>
+      <span class="branch">hotfix/overtime</span>
+      <span class="sp"></span>
+      <button class="act hint" title="Alt+Enter or H"><span class="bulb" aria-hidden="true"></span>Inspect<kbd>Alt</kbd><kbd>Enter</kbd><span class="cd"></span></button>
+    </div>
+    <div class="tabs"><span class="tab on"><i class="fi">JS</i><span class="fname">game.js</span></span><span class="sp"></span><span class="probs"><i></i>0</span></div>
+    <div class="ticket" aria-live="polite">
+      <div class="tk"><span class="tid">BUG-0000</span><span class="sev">Critical</span><span class="stamp">Fixed</span><span class="rep">Reported live from the stage</span></div>
+      <h2 class="symptom">Something is broken</h2>
+    </div>
+    <div class="code" role="listbox" aria-label="Lines of code"></div>
+    <div class="sb"><span class="crumbs">arena-client</span><span class="sp"></span><span class="keys2"></span><span class="tier">Hotfix level 1</span><span>UTF-8</span><span class="lang">JavaScript</span></div>
+    <div class="freeze" aria-hidden="true"><b>Frozen</b><small>wrong line</small></div>
+  </section>
+</template>
+
+<div class="ov on" id="titleOv">
+  <div class="title">
+    <svg class="bigcrest" viewBox="0 0 100 112" aria-hidden="true"><use href="#crestSky"/></svg>
+    <div class="tl">
+      <p class="kick"><span class="dot"></span>Grand final · Map 5 · Overtime</p>
+      <h1><span>Hotfix</span><em>in overtime</em></h1>
+      <p class="lead">The game client crashed with the final tied 12 to 12. Find the buggy lines, ship the patch, and get the match back on in 60 seconds.</p>
+      <div class="modes" id="modes" role="radiogroup" aria-label="Game mode">
+        <button role="radio" data-mode="solo"><i>01</i><b>Solo</b><span>Fix as much as you can in 60 seconds</span></button>
+        <button role="radio" data-mode="pro"><i>02</i><b>Beat the pro</b><span id="proLine">Race a recorded pro run</span></button>
+        <button role="radio" data-mode="duel"><i>03</i><b>Duel</b><span>Two players, same file, first fix wins the round</span></button>
+      </div>
+      <button id="startBtn" class="go">Start the hotfix<span>Enter</span></button>
+      <p class="keys" id="titleKeys">Click or tap a line · <kbd>↑</kbd><kbd>↓</kbd> then <kbd>Enter</kbd> · Inspect <kbd>Alt</kbd><kbd>Enter</kbd> · Wrong line −3 s · Mode <kbd>←</kbd><kbd>→</kbd></p>
+      <p class="rec" id="recNote" hidden>Recording the next round as the new pro run</p>
+    </div>
+    <div class="tr">
+      <h3>Today's best fixers</h3>
+      <ol id="board"></ol>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="countOv"><div class="count"><i class="slash" aria-hidden="true"></i><small id="countLbl">Back on air in</small><b id="countTxt">3</b></div></div>
+
+<div class="ov" id="endOv"><div class="end" id="endCard"></div></div>
+
+<div class="ov" id="opOv">
+  <div class="op" role="dialog" aria-label="Operator settings">
+    <p class="kick">Operator</p>
+    <h2>Booth settings</h2>
+    <label>Round length<select id="opRound"><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+    <label>Languages<select id="opLangs"><option value="all">All five</option><option value="web">JavaScript and TypeScript</option><option value="kotlin">Kotlin</option><option value="csharp">C#</option><option value="python">Python</option></select></label>
+    <label>Pro name<input id="opPro" maxlength="16" autocomplete="off" spellcheck="false"></label>
+    <label class="chk"><input type="checkbox" id="opSound"> Sound</label>
+    <div class="oprow">
+      <button class="ghost" id="opResetBoard">Clear leaderboard</button>
+      <button class="ghost" id="opResetPro">Restore default pro run</button>
+      <button class="ghost" id="opFull">Fullscreen</button>
+    </div>
+    <p class="opnote" id="opNote">Changes save on this machine. Close with Esc.</p>
+    <button class="go" id="opClose">Done<span>Esc</span></button>
+  </div>
+</div>
+
+<script src="src/config.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/snippets.js"></script>
+<script src="src/highlight.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
