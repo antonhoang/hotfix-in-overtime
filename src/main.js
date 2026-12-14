@@ -4,6 +4,7 @@
   const R = window.HotfixRules, CFG = window.HOTFIX_CONFIG, ALL = window.SNIPPETS;
   const sound = window.HotfixAudio, arena = window.HotfixArena, createPane = window.HotfixPane.create;
   const modes = $("modes"), startBtn = $("startBtn"), opOverlay = $("opOv"), countText = $("countTxt");
+  const scoreDisplay = $("score"), scoreAnnouncement = $("scoreAnnouncement"), timeDisplay = $("time"), timeAnnouncement = $("timeAnnouncement");
   const opRound = $("opRound"), opLangs = $("opLangs"), opPro = $("opPro"), opSound = $("opSound"), opNote = $("opNote");
   const END_IDLE = 25, KEY = "hotfix.scores.v1", OPKEY = "hotfix.operator.v1", PROKEY = "hotfix.procurve.v1";
   const TEAM = { sky: "Sky", volt: "Volt" };
@@ -52,10 +53,16 @@
   // ---------- state ----------
   let mode = store.get("hotfix.mode.v1", "solo"), state = "title";
   if (!["solo", "pro", "duel"].includes(mode)) mode = "solo";
-  let t, score, combo, bestCombo, fixedN, wrongN, shipped, hype, hintCd, snip, deck, idle = 0, count = 0, lateSaid, roundLen;
+  let t, score, combo, bestCombo, fixedN, wrongN, shipped, hype, hintCd, snip, deck, idle = 0, count = 0, lateSaid, roundLen, lastTimeAnnouncement;
   let rounds, players, recordArmed = false, rec = null, proSaid = 0;
 
   const say = line => { const p = $("ticker"); p.textContent = line; p.classList.remove("in"); void p.offsetWidth; p.classList.add("in"); };
+  function announceTime(seconds) {
+    if (seconds !== roundLen && seconds % 10 !== 0 && seconds !== 5) return;
+    if (seconds === lastTimeAnnouncement) return;
+    timeAnnouncement.textContent = seconds ? `Time remaining: ${seconds} seconds.` : "Time is up.";
+    lastTimeAnnouncement = seconds;
+  }
   const fill = (line, team) => line.replace(/\{t}/g, TEAM[team]);
   function pop(el, txt, neg) {
     const r = el.getBoundingClientRect(), p = document.createElement("div");
@@ -160,7 +167,11 @@
     pl.cursor = i; paint(); pl.pane.line(i).scrollIntoView({ block: "nearest" });
   }
   function updateHud() {
-    $("score").textContent = score; $("combo").textContent = "x" + Math.max(1, combo);
+    const shownScore = String(score);
+    if (scoreDisplay.textContent !== shownScore) {
+      scoreDisplay.textContent = shownScore; scoreAnnouncement.textContent = "Score: " + shownScore;
+    }
+    $("combo").textContent = "x" + Math.max(1, combo);
     $("shippedN").textContent = shipped;
     players.forEach(pl => pl.pane.problems(pl.left ? pl.left.size : 0));
     arena.setHype(hype);
@@ -177,6 +188,7 @@
   function start() {
     sound.audio();
     roundLen = +op.round || 60;
+    lastTimeAnnouncement = null; timeAnnouncement.textContent = "";
     t = roundLen; score = 0; combo = 0; bestCombo = 0; fixedN = 0; wrongN = 0; shipped = 0; hype = 60; hintCd = 0; deck = {}; lateSaid = false; proSaid = 0;
     rounds = { sky: 12, volt: 12 }; $("skyScore").textContent = 12; $("voltScore").textContent = 12;
     players = mode === "duel"
@@ -193,7 +205,7 @@
     loadSnippet(nextSnippet()); say(pick(mode === "duel" ? LINES.duelStart : LINES.start));
   }
   function finish() {
-    state = "over"; idle = 0;
+    state = "over"; idle = 0; announceTime(0);
     sound.tone(784, .15); sound.tone(523, .35, "triangle", .09, .15); sound.cheer(1.2);
     players.forEach(pl => { pl.frozen = 0; pl.pane.root.classList.remove("frozen"); });
     if (mode === "duel") return finishDuel();
@@ -364,7 +376,9 @@
     } else if (state === "over") {
       idle += dt; if (idle > END_IDLE) toTitle();
     } else if (state === "title") demoStep(dt);
-    $("time").textContent = R.fmt(state === "title" ? +op.round || 60 : t);
+    const shownTime = R.fmt(state === "title" ? +op.round || 60 : t);
+    if (timeDisplay.textContent !== shownTime) timeDisplay.textContent = shownTime;
+    if (state === "play" || state === "ship") announceTime(Math.ceil(t));
     $("clockBox").classList.toggle("urgent", state === "play" && t <= 10);
     crowdT += dt;
     arena.animate(crowdT, hype, state === "title");

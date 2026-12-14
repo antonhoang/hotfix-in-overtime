@@ -110,3 +110,20 @@ One entry per task. Keep it honest: which tool did what, and what needed a human
 - Bugs found during review: Two initial Python tier-1 snippets needed guard lines to meet the minimum length. Tier-3 tests caught overlong lines and a shifted fix index; these were corrected.
 - What I fixed or changed by hand: Operator review requested language-specific file-name casing and an unambiguous tournament check-in bug. Renamed all 21 files to match their language conventions; kept the already-checked-in return as correct, leaving only the incorrect success result on new check-ins as the tier-2 bug and updating its title.
 - Time spent: About 15 minutes.
+
+### 2026-12-14: touch and contrast accessibility
+- Tool: Junie CLI with the Junie Lite model.
+- Prompt: Make editor targets at least 44px high, show keyboard focus, add restrained live score/time announcements, and test all stylesheet text colors for WCAG AA contrast.
+- What the tool did: Made editor lines 44px high and the code list keyboard-focusable; added a global focus-visible outline and polite score/time live regions, with score-on-change and time checkpoint announcements. Added built-in Node tests for accessibility and CSS contrast; preserved the 60-second default and `file://` loading.
+- Contrast pairs changed (before → after):
+  - `.state.paused`, `.clock.urgent small`, `.sev`, `.title/.end .kick`: `#03101f` on `#ff3b45`, 5.43:1 → `#fff` on `#de333c`, 4.52:1 (white on the original red was 3.52:1).
+  - `.fi.ts`: `#03101f` on `#3d8fe0`, 5.65:1 → `#fff` on `#3479be`, 4.54:1 (white on the original blue was 3.39:1).
+  - `.fi.python`: `#ffd84a` on `#3d7ab3`, 3.27:1 → `#ffd84a` on `#28618d`, 4.76:1.
+  - Editor gutter `.ln .n`: `#4b5059` on `#26282e`, 1.82:1 → `#9299a5` on `#26282e`, 5.14:1.
+  - Code comments `.t-com`: `#7a7e85` on `#26282e`, 3.61:1 → `#969ba3` on `#26282e`, 5.27:1.
+  - Countdown `.count b`: `#03101f` on `#2ea8ff`, 7.43:1 → `#fff` on `#2997e8`, 3.14:1 (white on the original blue was 2.57:1); `.count b.go2`: `#03101f` on `#2bea8f`, 12.09:1 → `#fff` on `#1fa968`, 3.03:1 (white on the original green was 1.58:1). White on the dark overlay is 19.78:1.
+  - Duel key hints `.who.sky kbd` and `.who.volt kbd`: `#fff` on `#2ea8ff`, 2.57:1 and on `#ffd21f`, 1.45:1 → `#03101f` on `#2ea8ff`, 7.43:1 and `#1a1400` on `#ffd21f`, 12.67:1.
+  - Selected mode card on hover: `#0c3460` and `#03101f` on `#132a4c`, 1.15:1 and 1.33:1 → unchanged foregrounds on `#2ea8ff`, 4.87:1 and 7.43:1.
+- Bugs found during review: The contrast test initially identified ten failing selector/background combinations across the seven palette pairs above. Further review found low-contrast duel key hints and a selected-mode hover background conflict. Operator screenshot review then caught the white-text regressions; tests now assert the specified white foregrounds and cover both countdown slash colors and its dark overlay.
+- What I fixed or changed by hand: Operator review asked to keep white text and darken backgrounds instead, so dedicated deeper red and countdown shades were added without changing `--stop`, `--sky`, or `--live`. No browser was opened; the operator will play rounds and capture headless Chrome screenshots.
+- Time spent: About 20 minutes.

@@ -37,7 +37,7 @@
       <div class="mid"><small>Grand final · Map 5</small><span id="matchState" class="state paused">Technical pause</span></div>
       <div class="team volt"><b id="voltScore">12</b><span class="tag">Volt</span><svg class="crest" viewBox="0 0 100 112" aria-hidden="true"><use href="#crestVolt"/></svg></div>
     </div>
-    <div class="clock" id="clockBox"><small>Hotfix window</small><b id="time">0:60</b></div>
+    <div class="clock" id="clockBox"><small>Hotfix window</small><b id="time" aria-hidden="true">0:60</b><span class="sr-only" id="timeAnnouncement" aria-live="polite" aria-atomic="true">60 seconds remaining</span></div>
   </header>
 
   <main class="main">
@@ -76,7 +76,7 @@
       </div>
 
       <div class="stats">
-        <div><small>Score</small><b id="score">0</b></div>
+        <div><small>Score</small><b id="score" aria-hidden="true">0</b><span class="sr-only" id="scoreAnnouncement" aria-live="polite" aria-atomic="true">Score: 0</span></div>
         <div><small>Combo</small><b id="combo">x1</b></div>
         <div><small>Patches</small><b id="shippedN">0</b></div>
       </div>
@@ -100,7 +100,7 @@
       <div class="tk"><span class="tid">BUG-0000</span><span class="sev">Critical</span><span class="stamp">Fixed</span><span class="rep">Reported live from the stage</span></div>
       <h2 class="symptom">Something is broken</h2>
     </div>
-    <div class="code" role="listbox" aria-label="Lines of code"></div>
+    <div class="code" role="listbox" aria-label="Lines of code" tabindex="0"></div>
     <div class="sb"><span class="crumbs">arena-client</span><span class="sp"></span><span class="keys2"></span><span class="tier">Hotfix level 1</span><span>UTF-8</span><span class="lang">JavaScript</span></div>
     <div class="freeze" aria-hidden="true"><b>Frozen</b><small>wrong line</small></div>
   </section>
