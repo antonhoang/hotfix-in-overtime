@@ -3,6 +3,8 @@
   const $ = id => document.getElementById(id);
   const R = window.HotfixRules, CFG = window.HOTFIX_CONFIG, ALL = window.SNIPPETS;
   const sound = window.HotfixAudio, arena = window.HotfixArena, createPane = window.HotfixPane.create;
+  const modes = $("modes"), startBtn = $("startBtn"), opOverlay = $("opOv"), countText = $("countTxt");
+  const opRound = $("opRound"), opLangs = $("opLangs"), opPro = $("opPro"), opSound = $("opSound"), opNote = $("opNote");
   const END_IDLE = 25, KEY = "hotfix.scores.v1", OPKEY = "hotfix.operator.v1", PROKEY = "hotfix.procurve.v1";
   const TEAM = { sky: "Sky", volt: "Volt" };
   const LINES = {
@@ -54,7 +56,7 @@
   let rounds, players, recordArmed = false, rec = null, proSaid = 0;
 
   const say = line => { const p = $("ticker"); p.textContent = line; p.classList.remove("in"); void p.offsetWidth; p.classList.add("in"); };
-  const fill = (line, team) => line.replace(/\{t\}/g, TEAM[team]);
+  const fill = (line, team) => line.replace(/\{t}/g, TEAM[team]);
   function pop(el, txt, neg) {
     const r = el.getBoundingClientRect(), p = document.createElement("div");
     p.className = "pop" + (neg ? " neg" : ""); p.textContent = txt;
@@ -70,7 +72,7 @@
   function setMode(m) {
     mode = m; store.set("hotfix.mode.v1", m);
     document.body.classList.toggle("duel", m === "duel");
-    [...$("modes").children].forEach(b => b.setAttribute("aria-checked", b.dataset.mode === m));
+    [...modes.children].forEach(b => b.setAttribute("aria-checked", b.dataset.mode === m));
     $("race").hidden = m !== "pro";
     $("titleKeys").innerHTML = m === "duel"
       ? "Player 1 (Sky): <kbd>W</kbd><kbd>S</kbd> then <kbd>Space</kbd> · Player 2 (Volt): <kbd>↑</kbd><kbd>↓</kbd> then <kbd>Enter</kbd> · Or tap your own editor · Mode <kbd>←</kbd><kbd>→</kbd>"
@@ -247,10 +249,13 @@
       <div class="row"><button class="go" id="againBtn">Rematch<span>Enter</span></button><button class="ghost" id="menuBtn">Menu</button></div>`;
     $("endOv").classList.add("on"); paint(); updateHud(); endButtons();
   }
-  function endButtons() { $("againBtn").onclick = start; $("menuBtn").onclick = () => toTitle(); $("againBtn").focus(); }
+  function endButtons() {
+    const againBtn = $("againBtn"), menuBtn = $("menuBtn");
+    againBtn.onclick = start; menuBtn.onclick = () => toTitle(); againBtn.focus();
+  }
   function toTitle(hi = -1) {
     state = "title"; $("endOv").classList.remove("on"); $("titleOv").classList.add("on");
-    board(hi); refreshProLine(); setMode(mode); $("startBtn").focus();
+    board(hi); refreshProLine(); setMode(mode); startBtn.focus();
     demoStart();
   }
 
@@ -274,29 +279,29 @@
 
   // ---------- operator menu ----------
   function opOpen() {
-    $("opRound").value = String(op.round); $("opLangs").value = op.langs; $("opPro").value = op.proName; $("opSound").checked = !!op.sound;
-    $("opNote").textContent = "Changes save on this machine. Close with Esc.";
-    $("opOv").classList.add("on"); $("opRound").focus();
+    opRound.value = String(op.round); opLangs.value = op.langs; opPro.value = op.proName; opSound.checked = !!op.sound;
+    opNote.textContent = "Changes save on this machine. Close with Esc.";
+    opOverlay.classList.add("on"); opRound.focus();
   }
   function opSave() {
-    op.round = +$("opRound").value || 60; op.langs = $("opLangs").value; op.proName = $("opPro").value.trim().slice(0, 16) || CFG.pro.name; op.sound = $("opSound").checked;
+    op.round = +opRound.value || 60; op.langs = opLangs.value; op.proName = opPro.value.trim().slice(0, 16) || CFG.pro.name; op.sound = opSound.checked;
     store.set(OPKEY, op); demoDeck = []; refreshProLine();
   }
-  function opClose() { opSave(); $("opOv").classList.remove("on"); if (state === "title") { demoStart(); $("startBtn").focus(); } }
+  function opClose() { opSave(); opOverlay.classList.remove("on"); if (state === "title") { demoStart(); startBtn.focus(); } }
   const toggleFull = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
-  ["opRound", "opLangs", "opPro", "opSound"].forEach(id => $(id).addEventListener("change", opSave));
+  [opRound, opLangs, opPro, opSound].forEach(el => el.addEventListener("change", opSave));
   $("opClose").onclick = opClose;
   $("opFull").onclick = toggleFull;
   let clearArmed = false;
   $("opResetBoard").onclick = () => {
-    if (!clearArmed) { clearArmed = true; $("opNote").textContent = "Press Clear leaderboard again to delete every score."; return; }
-    clearArmed = false; store.del(KEY); board(); $("opNote").textContent = "Leaderboard cleared.";
+    if (!clearArmed) { clearArmed = true; opNote.textContent = "Press Clear leaderboard again to delete every score."; return; }
+    clearArmed = false; store.del(KEY); board(); opNote.textContent = "Leaderboard cleared.";
   };
-  $("opResetPro").onclick = () => { store.del(PROKEY); refreshProLine(); $("opNote").textContent = "Default pro run restored."; };
+  $("opResetPro").onclick = () => { store.del(PROKEY); refreshProLine(); opNote.textContent = "Default pro run restored."; };
 
   // ---------- input ----------
-  $("startBtn").onclick = start;
-  [...$("modes").children].forEach(b => b.addEventListener("click", () => { sound.audio(); setMode(b.dataset.mode); demoStart(); }));
+  startBtn.onclick = start;
+  [...modes.children].forEach(b => b.addEventListener("click", () => { sound.audio(); setMode(b.dataset.mode); demoStart(); }));
   panes[0].hintBtn.onclick = hint;
   panes.forEach((p, k) => p.code.addEventListener("click", e => {
     const ln = e.target.closest(".ln"); if (!ln) return;
@@ -305,8 +310,8 @@
   addEventListener("keydown", e => {
     sound.audio(); idle = 0;
     const k = e.key;
-    if (e.ctrlKey && e.shiftKey && (k === "O" || k === "o")) { e.preventDefault(); $("opOv").classList.contains("on") ? opClose() : opOpen(); return; }
-    if ($("opOv").classList.contains("on")) { if (k === "Escape") opClose(); return; }
+    if (e.ctrlKey && e.shiftKey && (k === "O" || k === "o")) { e.preventDefault(); opOverlay.classList.contains("on") ? opClose() : opOpen(); return; }
+    if (opOverlay.classList.contains("on")) { if (k === "Escape") opClose(); return; }
     if (state === "title") {
       if (k === "Enter" || k === " ") { e.preventDefault(); const b = document.activeElement && document.activeElement.closest("#modes button"); if (b) setMode(b.dataset.mode); start(); }
       else if (k === "ArrowLeft" || k === "ArrowRight") {
@@ -340,8 +345,8 @@
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
     if (state === "count") {
       const before = Math.ceil(count); count -= dt;
-      $("countTxt").textContent = count > 0 ? Math.ceil(count) : "Fix it";
-      $("countTxt").classList.toggle("go2", count <= 0);
+      countText.textContent = count > 0 ? Math.ceil(count) : "Fix it";
+      countText.classList.toggle("go2", count <= 0);
       if (Math.ceil(count) !== before && count > 0) sound.tone(440, .1);
       if (count <= -0.5) { $("countOv").classList.remove("on"); state = "play"; paint(); sound.tone(880, .2); updateHud(); }
     } else if (state === "play" || state === "ship") {

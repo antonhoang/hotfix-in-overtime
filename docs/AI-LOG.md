@@ -31,3 +31,74 @@ One entry per task. Keep it honest: which tool did what, and what needed a human
 - Bugs found during the review of `src/main.js`: None.
 - What I fixed or changed by hand: The operator stopped the GUI play-through and checked Solo, Beat the pro, and Duel to the end in a headless browser; all worked without console errors.
 - Time spent: About 10 minutes.
+
+### 2026-12-14: WebStorm inspections and local ESLint
+- Tool: WebStorm inspections + Junie CLI with the Junie Lite model.
+- Prompt: Review the supplied WebStorm inspection report, fix real warnings in `src/`, account for CSS and HTML findings, and add local flat-config ESLint without CI or runtime dependencies.
+- What the tool did: Fixed the reported source issues by caching repeated DOM references, converting SVG opacity values to strings, safely accessing the prefixed audio constructor, and correcting the regex and snippet comment. Added ESLint 9 as a dev dependency, a flat config and `npm run lint`.
+- What I fixed or changed by hand: Added `console` to the browser globals after the first lint run caught it; used ESLint 9 to support the declared Node `>=20` range. No `src/` warnings remain from the supplied report.
+- Left CssNoGenericFontName at `style.css:21`: `--disp` includes `system-ui` and `sans-serif` fallbacks; the inspection does not resolve the custom property.
+- Left CssNoGenericFontName at `style.css:29`: `--disp` includes `system-ui` and `sans-serif` fallbacks; the inspection does not resolve the custom property.
+- Left CssNoGenericFontName at `style.css:33`: `--disp` includes `system-ui` and `sans-serif` fallbacks; the inspection does not resolve the custom property.
+- Left CssNoGenericFontName at `style.css:210`: `--disp` includes `system-ui` and `sans-serif` fallbacks; the inspection does not resolve the custom property.
+- Left CssNonIntegerLengthInPixels at `style.css:156`: the 1.5px wavy hint underline is intentional subpixel styling, not a layout or compatibility defect.
+- Left CssUnusedSymbol at `style.css:40` (`bump`): `src/main.js` applies this class when a score changes.
+- Left CssUnusedSymbol at `style.css:47` (`live`): `src/arena.js` toggles this state class.
+- Left CssUnusedSymbol at `style.css:48` (`live`): the live-state pseudo-element is activated by `src/arena.js`.
+- Left CssUnusedSymbol at `style.css:53` (`urgent`): `src/main.js` toggles the class for the final ten seconds.
+- Left CssUnusedSymbol at `style.css:63` (`live`): `src/arena.js` toggles this class on the generated arena LED.
+- Left CssUnusedSymbol at `style.css:66` (`nm`): `src/arena.js` assigns this class to generated SVG booth labels.
+- Left CssUnusedSymbol at `style.css:114` (`ts`): `src/pane.js` adds the language class when creating an editor pane.
+- Left CssUnusedSymbol at `style.css:114` (`kotlin`): `src/pane.js` adds the language class when creating an editor pane.
+- Left CssUnusedSymbol at `style.css:115` (`csharp`): `src/pane.js` adds the language class when creating an editor pane.
+- Left CssUnusedSymbol at `style.css:118` (`clear`): `src/pane.js` toggles this class as problem counts change.
+- Left CssUnusedSymbol at `style.css:143` (`ln`): `src/pane.js` creates code-line elements dynamically.
+- Left CssUnusedSymbol at `style.css:144` (`ln`): the hover rule styles the code-line elements created by `src/pane.js`.
+- Left CssUnusedSymbol at `style.css:145` (`n`): `src/pane.js` creates the line-number spans dynamically.
+- Left CssUnusedSymbol at `style.css:146` (`n`): the line-number pseudo-element belongs to generated code-line markup.
+- Left CssUnusedSymbol at `style.css:147` (`ln`): `src/pane.js` marks the active generated code line.
+- Left CssUnusedSymbol at `style.css:147` (`cur`): `src/pane.js` toggles the active-line class as the cursor moves.
+- Left CssUnusedSymbol at `style.css:148` (`n`): the active line-number style applies to generated code-line markup.
+- Left CssUnusedSymbol at `style.css:149` (`ln`): the active-line outline styles generated code-line markup.
+- Left CssUnusedSymbol at `style.css:149` (`cur`): `src/pane.js` toggles the active-line class as the cursor moves.
+- Left CssUnusedSymbol at `style.css:150` (`ln`): `src/pane.js` marks fixed generated code lines.
+- Left CssUnusedSymbol at `style.css:150` (`ok`): `src/pane.js` adds this class when a line is fixed.
+- Left CssUnusedSymbol at `style.css:151` (`n`): the success marker styles the number span in generated lines.
+- Left CssUnusedSymbol at `style.css:154` (`ln`): `src/pane.js` applies this error animation to generated code lines.
+- Left CssUnusedSymbol at `style.css:154` (`bad`): `src/pane.js` adds this class after a wrong-line click.
+- Left CssUnusedSymbol at `style.css:155` (`n`): the error marker styles the number span in generated lines.
+- Left CssUnusedSymbol at `style.css:157` (`n`): the hint marker styles the number span in generated lines.
+- Left CssUnusedSymbol at `style.css:158` (`ln`): `src/pane.js` generates blank code-line elements for empty snippet lines.
+- Left CssUnusedSymbol at `style.css:158` (`empty`): `src/pane.js` adds this class to blank snippet lines.
+- Left CssUnusedSymbol at `style.css:158` (`ln`): the blank-line hover rule targets generated code-line elements.
+- Left CssUnusedSymbol at `style.css:158` (`empty`): `src/pane.js` adds this class to blank snippet lines.
+- Left CssUnusedSymbol at `style.css:165` (`pop`): `src/main.js` creates score pop-ups dynamically.
+- Left CssUnusedSymbol at `style.css:166` (`pop`): `src/main.js` creates score pop-ups dynamically.
+- Left CssUnusedSymbol at `style.css:166` (`neg`): `src/main.js` adds this class for wrong-answer pop-ups.
+- Left CssUnusedSymbol at `style.css:208` (`ok`): `src/main.js` generates the successful-result marker dynamically.
+- Left CssUnusedSymbol at `style.css:209` (`ok`): `src/main.js` generates the successful-result marker dynamically.
+- Left CssUnusedSymbol at `style.css:236` (`me`): `src/main.js` adds this class to the player's generated leaderboard row.
+- Left CssUnusedSymbol at `style.css:236` (`me`): the player's generated leaderboard row also uses the nested span and pseudo-element rule.
+- Left CssUnusedSymbol at `style.css:241` (`go2`): `src/main.js` toggles this class during the countdown.
+- Left CssUnusedSymbol at `style.css:244` (`go2`): `src/main.js` toggles this class during the countdown.
+- Left CssUnusedSymbol at `style.css:248` (`tot`): `src/main.js` generates the results total dynamically.
+- Left JSUnresolvedReference at `test/behaviour.test.js:2` (both `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/behaviour.test.js:3` (`require()`): this is a Node CommonJS import.
+- Left JSUnresolvedReference at `test/behaviour.test.js:4` (`require()`): this is a Node CommonJS import.
+- Left JSUnresolvedReference at `test/rules.test.js:1` (both `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/rules.test.js:2` (`require()`): this is a Node CommonJS import.
+- Left JSUnresolvedReference at `test/load.js:2` (all three `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/load.js:3` (`module`): this is the standard Node CommonJS module object.
+- Left JSUnresolvedReference at `test/load.js:6` (`__dirname`): this is the standard Node CommonJS directory global.
+- Left JSUnresolvedReference at `test/syntax.test.js:3` (both `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/syntax.test.js:4` (both `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/syntax.test.js:5` (`require()`): this is a Node CommonJS import.
+- Left JSUnresolvedReference at `test/highlight.test.js:1` (both `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/highlight.test.js:2` (`require()`): this is a Node CommonJS import.
+- Left JSUnresolvedReference at `test/snippets.test.js:1` (both `require()` calls): these are Node CommonJS imports.
+- Left JSUnresolvedReference at `test/snippets.test.js:2` (`require()`): this is a Node CommonJS import.
+- Left GrazieInspection at `.junie/guidelines.md:28`: this is unrelated project-instruction prose, not a source-code issue.
+- Left GrazieStyle at `README.md:39`: this is a subjective documentation style suggestion outside the requested source scope.
+- `index.html`: no findings for this file appear in the supplied inspection report; left unchanged.
+- Re-check by hand: WebStorm inspections run again on a clean copy (`docs/inspections/webstorm-after-task2.txt`): 0 findings left in `src/`; `npm run lint` 0 errors, `npm test` 109 pass, all three modes played to the end in headless Chrome.
+- Time spent: About 10 minutes.

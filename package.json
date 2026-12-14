@@ -6,7 +6,13 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.js",
+    "lint": "eslint src test eslint.config.js",
     "start": "npx serve ."
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5"
+  }
 }

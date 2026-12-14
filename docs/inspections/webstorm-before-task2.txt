@@ -1,0 +1,92 @@
+# WebStorm 2026.3.1 code inspections, 'Project Default' profile, run headless with bin/inspect.sh on 2026-12-14
+# inspection | file:line | severity | description
+CssNoGenericFontName | style.css:21 | WARNING | Font property font-family does not have generic default
+CssNoGenericFontName | style.css:29 | WARNING | Font property font-family does not have generic default
+CssNoGenericFontName | style.css:33 | WARNING | Font property font-family does not have generic default
+CssNoGenericFontName | style.css:210 | WARNING | Font property font-family does not have generic default
+CssNonIntegerLengthInPixels | style.css:156 | WEAK WARNING | Float px values may render differently on different browsers
+CssUnusedSymbol | style.css:40 | WARNING | Selector bump is never used
+CssUnusedSymbol | style.css:47 | WARNING | Selector live is never used
+CssUnusedSymbol | style.css:48 | WARNING | Selector live is never used
+CssUnusedSymbol | style.css:53 | WARNING | Selector urgent is never used
+CssUnusedSymbol | style.css:63 | WARNING | Selector live is never used
+CssUnusedSymbol | style.css:66 | WARNING | Selector nm is never used
+CssUnusedSymbol | style.css:114 | WARNING | Selector ts is never used
+CssUnusedSymbol | style.css:114 | WARNING | Selector kotlin is never used
+CssUnusedSymbol | style.css:115 | WARNING | Selector csharp is never used
+CssUnusedSymbol | style.css:118 | WARNING | Selector clear is never used
+CssUnusedSymbol | style.css:143 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:144 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:145 | WARNING | Selector n is never used
+CssUnusedSymbol | style.css:146 | WARNING | Selector n is never used
+CssUnusedSymbol | style.css:147 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:147 | WARNING | Selector cur is never used
+CssUnusedSymbol | style.css:148 | WARNING | Selector n is never used
+CssUnusedSymbol | style.css:149 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:149 | WARNING | Selector cur is never used
+CssUnusedSymbol | style.css:150 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:150 | WARNING | Selector ok is never used
+CssUnusedSymbol | style.css:151 | WARNING | Selector n is never used
+CssUnusedSymbol | style.css:154 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:154 | WARNING | Selector bad is never used
+CssUnusedSymbol | style.css:155 | WARNING | Selector n is never used
+CssUnusedSymbol | style.css:157 | WARNING | Selector n is never used
+CssUnusedSymbol | style.css:158 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:158 | WARNING | Selector empty is never used
+CssUnusedSymbol | style.css:158 | WARNING | Selector ln is never used
+CssUnusedSymbol | style.css:158 | WARNING | Selector empty is never used
+CssUnusedSymbol | style.css:165 | WARNING | Selector pop is never used
+CssUnusedSymbol | style.css:166 | WARNING | Selector pop is never used
+CssUnusedSymbol | style.css:166 | WARNING | Selector neg is never used
+CssUnusedSymbol | style.css:208 | WARNING | Selector ok is never used
+CssUnusedSymbol | style.css:209 | WARNING | Selector ok is never used
+CssUnusedSymbol | style.css:236 | WARNING | Selector me is never used
+CssUnusedSymbol | style.css:236 | WARNING | Selector me is never used
+CssUnusedSymbol | style.css:241 | WARNING | Selector go2 is never used
+CssUnusedSymbol | style.css:244 | WARNING | Selector go2 is never used
+CssUnusedSymbol | style.css:248 | WARNING | Selector tot is never used
+GrazieInspection | src/snippets.js:2 | GRAMMAR_ERROR | Two consecutive dots
+GrazieInspection | .junie/guidelines.md:28 | GRAMMAR_ERROR | If ' what' starts an indirect question, you do not need to put a comma before it.
+GrazieStyle | README.md:39 | STYLE_SUGGESTION | Long sentences (56 words here) are harder to read, according to the research; consider splitting
+JSCheckFunctionSignatures | src/arena.js:60 | WEAK WARNING | Argument type number | number
+JSCheckFunctionSignatures | src/arena.js:61 | WEAK WARNING | Argument type number | number
+JSCheckFunctionSignatures | src/arena.js:63 | WEAK WARNING | Argument type number | number
+JSJQueryEfficiency | src/arena.js:46 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/arena.js:47 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/arena.js:50 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/arena.js:51 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:250 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:250 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:277 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:279 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:293 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:298 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:299 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:309 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:343 | WARNING | Duplicated jQuery selector
+JSJQueryEfficiency | src/main.js:344 | WARNING | Duplicated jQuery selector
+JSUnresolvedReference | src/audio.js:4 | WEAK WARNING | Unresolved variable webkitAudioContext
+JSUnresolvedReference | test/behaviour.test.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/behaviour.test.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/behaviour.test.js:3 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/behaviour.test.js:4 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/rules.test.js:1 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/rules.test.js:1 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/rules.test.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/load.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/load.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/load.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/load.js:3 | WEAK WARNING | Unresolved variable or type module
+JSUnresolvedReference | test/load.js:6 | WEAK WARNING | Unresolved variable or type __dirname
+JSUnresolvedReference | test/syntax.test.js:3 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/syntax.test.js:3 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/syntax.test.js:4 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/syntax.test.js:4 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/syntax.test.js:5 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/highlight.test.js:1 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/highlight.test.js:1 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/highlight.test.js:2 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/snippets.test.js:1 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/snippets.test.js:1 | WEAK WARNING | Unresolved function or method require()
+JSUnresolvedReference | test/snippets.test.js:2 | WEAK WARNING | Unresolved function or method require()
+RegExpRedundantEscape | src/main.js:57 | WARNING | Redundant character escape \} in RegExp

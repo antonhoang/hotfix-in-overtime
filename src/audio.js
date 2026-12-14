@@ -1,7 +1,7 @@
 // Hotfix in Overtime: tone and crowd audio.
 window.HotfixAudio = (() => {
   let ac = null, isEnabled = () => true;
-  const audio = () => { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} };
+  const audio = () => { try { if (!ac) { const AudioContextConstructor = window.AudioContext || window["webkitAudioContext"]; if (!AudioContextConstructor) return; ac = new AudioContextConstructor(); } if (ac.state === "suspended") ac.resume(); } catch (e) {} };
   function tone(f, d, type = "triangle", vol = .09, delay = 0) {
     if (!ac || !isEnabled()) return;
     try {

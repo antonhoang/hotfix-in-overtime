@@ -1,5 +1,5 @@
 // Bug snippets for Hotfix in Overtime.
-// Each snippet: lang, file, tier (1 easy .. 3 hard), code (array of lines),
+// Each snippet: lang, file, tier (1 easy to 3 hard), code (array of lines),
 // fix: { lineIndex: "corrected line" }. Every key in `fix` is a bug the player must click.
 // Lines not listed in `fix` must be correct, so a click on them is a mistake.
 window.SNIPPETS = [

@@ -41,14 +41,16 @@ window.HotfixArena = (() => {
     });
   })();
   const hype = $("hype");
+  const ledText = $("ledText"), ledSub = $("ledSub"), ledBar = $("ledBar"), matchState = $("matchState");
+  const recDot = $("recDot"), hypeTxt = $("hypeTxt");
   hype.innerHTML = "<i></i>".repeat(24);
   function setScreen(live) {
-    $("ledText").textContent = live ? "LIVE" : "TECHNICAL PAUSE";
-    $("ledText").classList.toggle("live", live);
-    $("ledSub").textContent = live ? "ROUND RESUMES" : "PLEASE STAND BY";
-    $("ledBar").setAttribute("fill", live ? "#2bea8f" : "#ff3b45");
-    $("matchState").textContent = live ? "Live" : "Technical pause";
-    $("matchState").className = "state " + (live ? "live" : "paused");
+    ledText.textContent = live ? "LIVE" : "TECHNICAL PAUSE";
+    ledText.classList.toggle("live", live);
+    ledSub.textContent = live ? "ROUND RESUMES" : "PLEASE STAND BY";
+    ledBar.setAttribute("fill", live ? "#2bea8f" : "#ff3b45");
+    matchState.textContent = live ? "Live" : "Technical pause";
+    matchState.className = "state " + (live ? "live" : "paused");
     [...monitors.sky, ...monitors.volt].forEach(m => m.setAttribute("opacity", live ? .9 : .25));
   }
   function bumpTeam(team) { monitors[team].forEach(m => m.setAttribute("opacity", 1)); }
@@ -57,16 +59,16 @@ window.HotfixArena = (() => {
     crowd.forEach(c => {
       const y = Math.max(0, Math.sin(crowdT * (3 + h / 22) + c.ph)) * (h / 12);
       c.g.setAttribute("transform", `translate(0 ${(-y).toFixed(1)})`);
-      c.arms.setAttribute("opacity", h > c.thr ? 1 : 0);
-      c.light.setAttribute("opacity", h > 55 && Math.sin(crowdT * 1.3 + c.ph * 3) > .6 ? .9 : 0);
+      c.arms.setAttribute("opacity", String(h > c.thr ? 1 : 0));
+      c.light.setAttribute("opacity", String(h > 55 && Math.sin(crowdT * 1.3 + c.ph * 3) > .6 ? .9 : 0));
     });
-    $("recDot").setAttribute("opacity", Math.sin(crowdT * 4) > 0 ? 1 : .2);
+    recDot.setAttribute("opacity", String(Math.sin(crowdT * 4) > 0 ? 1 : .2));
   }
   function setHype(value) {
     const on = Math.round(value / 100 * 24);
     [...hype.children].forEach((c, i) => c.classList.toggle("on", i < on));
     hype.className = "segs " + (value < 30 ? "low" : value < 65 ? "mid" : "high");
-    $("hypeTxt").textContent = Math.round(value) + "%";
+    hypeTxt.textContent = Math.round(value) + "%";
   }
   return { setScreen, bumpTeam, animate, setHype };
 })();
