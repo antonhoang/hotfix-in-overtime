@@ -549,4 +549,169 @@ window.SNIPPETS = [
     "        return match;",
     "    }",
     "}"], fix: { 7: "        if (q.Count < size) return match;", 8: "        for (int i = 0; i < size; i++) match.Add(q.Dequeue());" } },
+  // ---------- new spectator, check-in, voice, crosshair, hit, map, replay snippets ----------
+  { lang: "js", file: "spectator.js", tier: 1, bug: "Spectator camera follows the wrong axis", code: [
+    "function followTarget(camera, target, alpha) {",
+    "  camera.x += (target.y - camera.x) * alpha;",
+    "  camera.y += (target.y - camera.y) * alpha;",
+    "  return camera;",
+    "}"], fix: { 1: "  camera.x += (target.x - camera.x) * alpha;" } },
+  { lang: "python", file: "checkin.py", tier: 1, bug: "Registered teams cannot pass check-in", code: [
+    "def is_registered(team, registered_ids):",
+    "    if team is None:",
+    "        return False",
+    "    return team.id not in registered_ids"],
+    fix: { 3: "    return team.id in registered_ids" } },
+  { lang: "ts", file: "voiceChat.ts", tier: 1, bug: "Muted players can still transmit voice", code: [
+    "function canTransmit(joined: boolean, muted: boolean): boolean {",
+    "  return joined || !muted;",
+    "}"], fix: { 1: "  return joined && !muted;" } },
+  { lang: "kotlin", file: "Crosshair.kt", tier: 1, bug: "Crosshair gap shrinks when its scale rises", code: [
+    "fun scaledGap(gap: Int, scale: Float): Int {",
+    "    return (gap / scale).toInt()",
+    "}"], fix: { 1: "    return (gap * scale).toInt()" } },
+  { lang: "csharp", file: "HitRegister.cs", tier: 1, bug: "Valid shots miss inside weapon range", code: [
+    "public bool RegistersHit(float distance, float range) {",
+    "    return distance > range;",
+    "}"], fix: { 1: "    return distance <= range;" } },
+  { lang: "js", file: "mappool.js", tier: 1, bug: "Active maps are rejected by the pool check", code: [
+    "function isMapInPool(map, pool) {",
+    "  return !pool.includes(map);",
+    "}"], fix: { 1: "  return pool.includes(map);" } },
+  { lang: "python", file: "replayupload.py", tier: 1, bug: "Replay upload rejects files that fit", code: [
+    "def can_upload(size_bytes, free_bytes):",
+    "    if free_bytes < 0:",
+    "        return False",
+    "    return size_bytes > free_bytes"],
+    fix: { 3: "    return size_bytes <= free_bytes" } },
+  { lang: "kotlin", file: "SpectatorTarget.kt", tier: 2, bug: "Camera picks eliminated players and skips last target", code: [
+    "data class Player(val alive: Boolean, val name: String)",
+    "fun nextTarget(players: List<Player>, index: Int): Player? {",
+    "    val alive = players.filter { !it.alive }",
+    "    if (alive.isEmpty()) return null",
+    "    return alive[index % (alive.size - 1)]",
+    "}"], fix: {
+      2: "    val alive = players.filter { it.alive }",
+      4: "    return alive[index % alive.size]" } },
+  { lang: "csharp", file: "TournamentCheckin.cs", tier: 2, bug: "Newly checked-in teams are reported as failures", code: [
+    "public bool CheckIn(Team team, int now) {",
+    "    if (team.CheckedInAt != 0) return true;",
+    "    team.CheckedInAt = now;",
+    "    return false;",
+    "}"], fix: { 3: "    return true;" } },
+  { lang: "js", file: "voicepackets.js", tier: 2, bug: "Stale and quiet voice packets play aloud", code: [
+    "const VOICE_TTL = 2;",
+    "function shouldPlay(packet, now) {",
+    "  if (now - packet.sentAt > VOICE_TTL) return true;",
+    "  return !packet.muted && packet.volume < packet.minVolume;",
+    "}"], fix: {
+      2: "  if (now - packet.sentAt > VOICE_TTL) return false;",
+      3: "  return !packet.muted && packet.volume >= packet.minVolume;" } },
+  { lang: "python", file: "crosshairscale.py", tier: 2, bug: "Crosshair scaling shrinks both size and gap", code: [
+    "def scale_crosshair(size, gap, factor):",
+    "    scaled_size = size / factor",
+    "    scaled_gap = gap / factor",
+    "    return scaled_size, scaled_gap"], fix: {
+      1: "    scaled_size = size * factor",
+      2: "    scaled_gap = gap * factor" } },
+  { lang: "ts", file: "hitPacket.ts", tier: 2, bug: "Hit packets heal players and damage unknown targets", code: [
+    "interface Hit { target: string; damage: number; }",
+    "function applyHit(hit: Hit, hp: Map<string, number>): number {",
+    "  if (!hp.has(hit.target)) return hit.damage;",
+    "  const left = hp.get(hit.target)! + hit.damage;",
+    "  hp.set(hit.target, left);",
+    "  return left;",
+    "}"], fix: {
+      2: "  if (!hp.has(hit.target)) return 0;",
+      3: "  const left = hp.get(hit.target)! - hit.damage;" } },
+  { lang: "kotlin", file: "MapRotation.kt", tier: 2, bug: "Rotation includes banned and already-played maps", code: [
+    "fun rotation(",
+    "    pool: List<String>,",
+    "    banned: Set<String>,",
+    "    played: Set<String>",
+    "): List<String> {",
+    "    val allowed = pool.filter { it in banned }",
+    "    return allowed.filter { it in played }",
+    "}"], fix: {
+      5: "    val allowed = pool.filter { it !in banned }",
+      6: "    return allowed.filter { it !in played }" } },
+  { lang: "csharp", file: "ReplayChunks.cs", tier: 2, bug: "Replay upload sends empty and oversized chunks", code: [
+    "public int ChunkSize(int remaining, int maxChunk) {",
+    "    if (remaining <= 0) return 1;",
+    "    return Math.Max(remaining, maxChunk);",
+    "}"], fix: {
+      1: "    if (remaining <= 0) return 0;",
+      2: "    return Math.Min(remaining, maxChunk);" } },
+  { lang: "csharp", file: "SpectatorFocus.cs", tier: 3, bug: "Camera misses recent action and picks the oldest highlight", code: [
+    "// Focus on actions from the last five seconds; newest first.",
+    "public Player? PickFocus(List<Player> players, long now) {",
+    "    var recent = players.Where(p =>",
+    "        p.LastActionAt < now - 5000);",
+    "    return recent.OrderBy(p => p.LastActionAt)",
+    "        .FirstOrDefault();",
+    "}"], fix: {
+      3: "        p.LastActionAt >= now - 5000);",
+      4: "    return recent.OrderByDescending(p => p.LastActionAt)" } },
+  { lang: "js", file: "tournamentregister.js", tier: 3, bug: "Early and late teams pass while valid check-ins fail", code: [
+    "function canCheckIn(event, now) {",
+    "  if (now < event.opensAt) return true;",
+    "  if (now > event.closesAt) return true;",
+    "  return false;",
+    "}"], fix: {
+      1: "  if (now < event.opensAt) return false;",
+      2: "  if (now > event.closesAt) return false;",
+      3: "  return true;" } },
+  { lang: "kotlin", file: "VoicePlayback.kt", tier: 3, bug: "Team voice leaks and paused listeners still hear packets", code: [
+    "data class VoicePacket(val team: String, val teamOnly: Boolean)",
+    "fun shouldPlay(packet: VoicePacket, team: String,",
+    "    listening: Boolean): Boolean {",
+    "    if (packet.teamOnly && packet.team != team) return true",
+    "    if (!listening) return true",
+    "    return true",
+    "}"], fix: {
+      3: "    if (packet.teamOnly && packet.team != team) return false",
+      4: "    if (!listening) return false" } },
+  { lang: "ts", file: "crosshairReticle.ts", tier: 3, bug: "Crosshair feedback color reverses and opacity stays full", code: [
+    "interface Reticle {",
+    "  color: string;",
+    "  opacity: number;",
+    "  thickness: number;",
+    "}",
+    "function applyFeedback(",
+    "  settings: Reticle,",
+    "  hit: boolean",
+    "): Reticle {",
+    "  return {",
+    "    color: hit ? settings.color : \"white\",",
+    "    opacity: Math.max(1, settings.opacity),",
+    "    thickness: Math.max(0, settings.thickness)",
+    "  };",
+    "}"], fix: {
+      10: "    color: hit ? \"white\" : settings.color,",
+      11: "    opacity: Math.min(1, Math.max(0, settings.opacity))," } },
+  { lang: "python", file: "hitapply.py", tier: 3, bug: "Duplicate and zero-damage hit packets are accepted", code: [
+    "def register_hit(packet, seen):",
+    "    if packet['id'] in seen:",
+    "        return True",
+    "    if packet['damage'] <= 0:",
+    "        return True",
+    "    seen.add(packet['id'])",
+    "    return True"], fix: {
+      2: "        return False",
+      4: "        return False" } },
+  { lang: "csharp", file: "MapVote.cs", tier: 3, bug: "Map vote picks fewest votes and shows its count", code: [
+    "public string ResolveMap(Dictionary<string, int> votes) {",
+    "    var winner = votes.OrderBy(entry => entry.Value).First();",
+    "    return winner.Value.ToString();",
+    "}"], fix: {
+      1: "    var winner = votes.OrderByDescending(entry => entry.Value).First();",
+      2: "    return winner.Key;" } },
+  { lang: "kotlin", file: "ReplayProgress.kt", tier: 3, bug: "Upload progress stays zero then exceeds 100 percent", code: [
+    "fun progress(sent: Long, total: Long): Int {",
+    "    if (total <= 0L) return 0",
+    "    val percent = (sent / total * 100).toInt()",
+    "    return percent.coerceAtLeast(0)",
+    "}"], fix: {
+      2: "    val percent = (sent * 100 / total).toInt()",
+      3: "    return percent.coerceIn(0, 100)" } },
 ];

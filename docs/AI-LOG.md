@@ -102,3 +102,11 @@ One entry per task. Keep it honest: which tool did what, and what needed a human
 - `index.html`: no findings for this file appear in the supplied inspection report; left unchanged.
 - Re-check by hand: WebStorm inspections run again on a clean copy (`docs/inspections/webstorm-after-task2.txt`): 0 findings left in `src/`; `npm run lint` 0 errors, `npm test` 109 pass, all three modes played to the end in headless Chrome.
 - Time spent: About 10 minutes.
+
+### 2026-12-14: 21 new bug snippets
+- Tool: Junie CLI with the Junie Lite model.
+- Prompt: Add 21 distinct snippets, seven per tier, using the spectator camera, tournament check-in, voice chat, crosshair settings, hit registration, map pool, and replay upload themes; test after each batch and lint at the end.
+- What the tool did: Added tier 1 files `spectator.js`, `checkin.py`, `voiceChat.ts`, `Crosshair.kt`, `HitRegister.cs`, `mappool.js`, `replayupload.py`; tier 2 files `SpectatorTarget.kt`, `TournamentCheckin.cs`, `voicepackets.js`, `crosshairscale.py`, `hitPacket.ts`, `MapRotation.kt`, `ReplayChunks.cs`; tier 3 files `SpectatorFocus.cs`, `tournamentregister.js`, `VoicePlayback.kt`, `crosshairReticle.ts`, `hitapply.py`, `MapVote.cs`, `ReplayProgress.kt`.
+- Bugs found during review: Two initial Python tier-1 snippets needed guard lines to meet the minimum length. Tier-3 tests caught overlong lines and a shifted fix index; these were corrected.
+- What I fixed or changed by hand: Operator review requested language-specific file-name casing and an unambiguous tournament check-in bug. Renamed all 21 files to match their language conventions; kept the already-checked-in return as correct, leaving only the incorrect success result on new check-ins as the tier-2 bug and updating its title.
+- Time spent: About 15 minutes.
