@@ -15,7 +15,7 @@ Signing in to his JetBrains account, the WebStorm licence choice and any paid AI
 
 ## 4. The Junie work
 Run tasks 1 to 5 from docs/JUNIE-TASKS.md through Junie, one at a time, in order (task 0 is already done). After each: `npm test`, fix only what Junie broke, commit, and check that docs/AI-LOG.md has an entry (tool: Junie CLI, prompt, what it did, what was fixed by hand). Keep `.junie` (and `.idea` minus what .gitignore leaves out) in git.
-Stop and report if Junie asks for payment, runs out of quota, or a task fails twice.
+Use only the free Junie Lite model (free in every JetBrains account, no card; JetBrains says the offer runs until 31 Dec 2026), so finish all five tasks before then. Never buy credits or pick a paid model. Stop and report if Junie asks for payment, runs out of quota, or a task fails twice.
 
 ## Anton's rules
 - Tests and lint run locally on the Mac only. No GitHub Actions, no CI or Pages workflow.
