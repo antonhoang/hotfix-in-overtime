@@ -1,6 +1,6 @@
 # Mac setup: WebStorm, Junie and the five Junie tasks
 
-For the Claude Code session on Anton's MacBook. Anton asked for this on 2026-12-14 ("Ставь всё": install WebStorm and Junie via Claude Code with the project and run the Junie tasks). The project is a static HTML/JS booth game for the Cloud9 x JetBrains hackathon (deadline 12 Jan 2027 11:00 PT). The rules judge real use of a JetBrains tool, so the remaining work is done with Junie and logged in docs/AI-LOG.md.
+For the Claude Code session on Anton's MacBook. Anton asked for this on 2026-12-14 ("install everything": install WebStorm and Junie via Claude Code with the project and run the Junie tasks). The project is a static HTML/JS booth game for the Cloud9 x JetBrains hackathon (deadline 12 Jan 2027 11:00 PT). The rules judge real use of a JetBrains tool, so the remaining work is done with Junie and logged in docs/AI-LOG.md.
 
 ## 1. Check the project
 - You are in `~/Projects/hotfix-in-overtime` (cloned from the private repo antonhoang/hotfix-in-overtime).
